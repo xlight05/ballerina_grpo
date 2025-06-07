@@ -1,0 +1,6 @@
+Add two numbers x and y
+// add(2, 3) returns 5
+// add(5, 7) returns 12
+
+function add(int x, int y) returns int {
+}

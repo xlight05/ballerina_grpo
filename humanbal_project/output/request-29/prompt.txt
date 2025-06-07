@@ -1,0 +1,10 @@
+Filter an input array of strings only for ones that start with a given prefix.
+
+// filterByPrefix([], "a")
+// []
+// filterByPrefix(["abc", "bcd", "cde", "array"], "a")
+// ["abc", "array"]
+
+function filterByPrefix(string[] strings, string prefix) returns string[] {
+
+}

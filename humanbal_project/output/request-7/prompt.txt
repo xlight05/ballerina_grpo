@@ -1,0 +1,9 @@
+Filter an input array of strings only for ones that contain given substring
+
+// filterBySubstring([], "a")
+// []
+// filterBySubstring(["abc", "bacd", "cde", "array"], "a")
+// ["abc", "bacd", "array"]
+
+function filterBySubstring(string[] strings, string substring) returns string[] {
+}

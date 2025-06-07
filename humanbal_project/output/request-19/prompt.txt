@@ -1,0 +1,10 @@
+You need to create a function that takes a space-delimited string of written numbers from 'zero' to 'nine' and returns them sorted from smallest to largest.
+
+Valid number words are: 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'.
+
+function sortNumbers(string numbers) returns string {
+}
+
+// sortNumbers("three one five") should return "one three five"
+// sortNumbers("") should return ""
+// sortNumbers("three") should return "three"

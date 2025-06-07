@@ -1,0 +1,11 @@
+Create a function that takes a string as input which contains only square brackets. The function should return true if and only if there is a valid subsequence of brackets where at least one bracket in the subsequence is nested.
+
+function isNested(string bracketString) returns boolean {
+}
+
+// isNested("[[]]") should return true
+// isNested("[]]]]]]][[[[[]") should return false  
+// isNested("[][]") should return false
+// isNested("[]") should return false
+// isNested("[[][]]") should return true
+// isNested("[[]][[") should return true

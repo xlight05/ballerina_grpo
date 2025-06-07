@@ -1,0 +1,8 @@
+Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.
+
+function fizzBuzz(int n) returns int {
+}
+
+// fizzBuzz(50) returns 0
+// fizzBuzz(78) returns 2  
+// fizzBuzz(79) returns 3

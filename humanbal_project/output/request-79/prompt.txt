@@ -1,0 +1,11 @@
+Write a function that takes a string and returns true if the string length is a prime number or false otherwise.
+
+Examples:
+// primeLength("Hello") returns true
+// primeLength("abcdcba") returns true  
+// primeLength("kittens") returns true
+// primeLength("orange") returns false
+
+function primeLength(string str) returns boolean {
+
+}

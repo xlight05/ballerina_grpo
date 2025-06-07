@@ -1,0 +1,7 @@
+Given a string, find out how many distinct characters (regardless of case) does it consist of.
+
+// countDistinctCharacters("xyzXYZ") should return 3
+// countDistinctCharacters("Jerry") should return 4
+
+function countDistinctCharacters(string text) returns int {
+}

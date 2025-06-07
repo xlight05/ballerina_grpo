@@ -1,0 +1,7 @@
+Find and return the maximum element in the given array.
+
+function maxElement(int[] l) returns int {
+}
+
+// maxElement([1, 2, 3]) should return 3
+// maxElement([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10]) should return 123

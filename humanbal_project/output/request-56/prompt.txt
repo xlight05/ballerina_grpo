@@ -1,0 +1,7 @@
+Return the largest prime factor of n. Assume n > 1 and is not a prime.
+
+// largestPrimeFactor(13195) returns 29
+// largestPrimeFactor(2048) returns 2
+
+function largestPrimeFactor(int n) returns int {
+}

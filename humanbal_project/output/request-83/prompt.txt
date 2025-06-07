@@ -1,0 +1,9 @@
+Write a function that takes a string and returns an ordered version of it. The ordered version of a string is a string where all words (separated by space) are replaced by a new word where all the characters are arranged in ascending order based on ASCII value. You should keep the order of words and blank spaces in the sentence.
+
+For example:
+// antiShuffle("Hi") returns "Hi"
+// antiShuffle("hello") returns "ehllo"
+// antiShuffle("Hello World!!!") returns "Hello !!!Wdlor"
+
+function antiShuffle(string s) returns string {
+}

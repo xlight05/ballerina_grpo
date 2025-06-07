@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run compile:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run lint)",
+      "Bash(npm test)",
+      "WebFetch(domain:github.com)",
+      "Bash(npm run build:extension:*)",
+      "Bash(npm run:*)",
+      "Bash(find:*)",
+      "Read(//Users/wso2/out/**)",
+      "Read(//Users/wso2/out/**)",
+      "WebFetch(domain:code.visualstudio.com)",
+      "Bash(grep:*)",
+      "Bash(node:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

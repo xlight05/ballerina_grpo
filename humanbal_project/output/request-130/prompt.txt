@@ -1,0 +1,11 @@
+You are given an array of decimal numbers. You need to return the sum of squared numbers in the given array, but first round each element in the array to the upper integer using ceiling operation.
+
+Examples:
+// sumSquares([1.0, 2.0, 3.0]) returns 14
+// sumSquares([1.0, 4.0, 9.0]) returns 98  
+// sumSquares([1.0, 3.0, 5.0, 7.0]) returns 84
+// sumSquares([1.4, 4.2, 0.0]) returns 29
+// sumSquares([-2.4, 1.0, 1.0]) returns 6
+
+function sumSquares(float[] lst) returns int {
+}

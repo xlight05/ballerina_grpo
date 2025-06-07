@@ -1,0 +1,8 @@
+Given an integer, return an array that has the number of even and odd digits respectively.
+
+Examples:
+// evenOddCount(-12) returns [1, 1]
+// evenOddCount(123) returns [1, 2]
+
+function evenOddCount(int num) returns int[] {
+}

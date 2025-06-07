@@ -1,0 +1,9 @@
+Return true if array elements are monotonically increasing or decreasing.
+
+// monotonic([1, 2, 4, 20]) returns true
+// monotonic([1, 20, 4, 10]) returns false  
+// monotonic([4, 1, 0, -10]) returns true
+
+function monotonic(int[] l) returns boolean {
+
+}

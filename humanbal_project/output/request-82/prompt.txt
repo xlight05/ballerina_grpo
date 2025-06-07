@@ -1,0 +1,8 @@
+Given a non-empty array of integers, add the even elements that are at odd indices.
+
+Examples:
+// addEvenAtOddIndices([4, 2, 6, 7]) returns 2
+// addEvenAtOddIndices([4, 5, 6, 7, 2, 122]) returns 122
+
+function addEvenAtOddIndices(int[] lst) returns int {
+}

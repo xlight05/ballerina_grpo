@@ -1,0 +1,12 @@
+Write a function that takes a string as input and returns the sum of the upper characters only ASCII codes.
+
+Examples:
+// digitSum("") returns 0
+// digitSum("abAB") returns 131
+// digitSum("abcCd") returns 67
+// digitSum("helloE") returns 69
+// digitSum("woArBld") returns 131
+// digitSum("aAaaaXa") returns 153
+
+function digitSum(string s) returns int {
+}

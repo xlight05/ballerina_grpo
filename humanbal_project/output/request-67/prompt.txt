@@ -1,0 +1,11 @@
+Given an array of integers, return the array sorted in a strange order. Strange sorting works by starting with the minimum value, then taking the maximum of the remaining integers, then the minimum again, and so on, alternating between min and max.
+
+Write a function that takes an array of integers and returns a new array sorted using this strange sorting pattern.
+
+Examples:
+// strangeSortList([1, 2, 3, 4]) should return [1, 4, 2, 3]
+// strangeSortList([5, 5, 5, 5]) should return [5, 5, 5, 5]  
+// strangeSortList([]) should return []
+
+function strangeSortList(int[] lst) returns int[] {
+}

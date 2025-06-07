@@ -1,0 +1,6 @@
+For a given number n, find the largest number that divides n evenly, smaller than n.
+
+function largestDivisor(int n) returns int {
+}
+
+// largestDivisor(15) returns 5

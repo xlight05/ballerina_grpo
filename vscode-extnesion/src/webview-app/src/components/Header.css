@@ -1,0 +1,75 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  background-color: var(--vscode-editor-background);
+}
+
+.header-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vscode-foreground);
+}
+
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.collapse-btn {
+  background: none;
+  border: none;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.collapse-btn:hover {
+  background-color: var(--vscode-toolbar-hoverBackground);
+}
+
+.collapse-btn:active {
+  background-color: var(--vscode-toolbar-activeBackground);
+}
+
+.collapse-icon {
+  user-select: none;
+  line-height: 1;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.clear-btn:hover {
+  background-color: var(--vscode-toolbar-hoverBackground);
+}
+
+.clear-btn:active {
+  background-color: var(--vscode-toolbar-activeBackground);
+}
+
+.clear-icon {
+  user-select: none;
+  line-height: 1;
+}

@@ -1,0 +1,11 @@
+Given a positive integer N, return the total sum of its digits in binary.
+
+Examples:
+// solve(1000) returns "1"
+// solve(150) returns "110" 
+// solve(147) returns "1100"
+
+The function should take an integer N where 0 ≤ N ≤ 10000 and return a string representing the binary form of the sum of N's digits.
+
+function solve(int N) returns string {
+}

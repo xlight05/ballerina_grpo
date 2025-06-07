@@ -1,0 +1,9 @@
+Given a non-empty array of integers, return the sum of all of the odd elements that are in even positions (0-indexed).
+
+Examples:
+// solution([5, 8, 7, 1]) returns 12 (5 at position 0 and 7 at position 2, both odd numbers at even positions)
+// solution([3, 3, 3, 3, 3]) returns 9 (3 at positions 0, 2, 4 are odd numbers at even positions)
+// solution([30, 13, 24, 321]) returns 0 (30 and 24 at even positions are even numbers)
+
+function solution(int[] lst) returns int {
+}

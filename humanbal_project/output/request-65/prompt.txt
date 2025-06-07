@@ -1,0 +1,12 @@
+Given an array representing a branch of a tree that has non-negative integer nodes, your task is to pluck one of the nodes and return it. The plucked node should be the node with the smallest even value. If multiple nodes with the same smallest even value are found, return the node that has the smallest index. The plucked node should be returned in an array containing the smallest value and its index. If there are no even values or the given array is empty, return an empty array.
+
+Write a function with the following signature:
+
+function pluck(int[] arr) returns int[] {
+}
+
+Example calls:
+// pluck([4, 2, 3]) returns [2, 1]
+// pluck([1, 2, 3]) returns [2, 1] 
+// pluck([]) returns []
+// pluck([5, 0, 3, 0, 4, 2]) returns [0, 1]

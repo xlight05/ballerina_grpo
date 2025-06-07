@@ -1,0 +1,9 @@
+Write a function that takes a string containing only "(" and ")" characters and returns true if every opening bracket has a corresponding closing bracket in the proper order.
+
+function correctBracketing(string brackets) returns boolean {
+}
+
+// correctBracketing("(") should return false
+// correctBracketing("()") should return true  
+// correctBracketing("(()())") should return true
+// correctBracketing(")(()") should return false

@@ -1,0 +1,11 @@
+Given a string representing space separated lowercase letters, return a map of the letters with the most repetition and their corresponding count. If several letters have the same highest occurrence, return all of them.
+
+Examples:
+// histogram("a b c") returns {"a": 1, "b": 1, "c": 1}
+// histogram("a b b a") returns {"a": 2, "b": 2} 
+// histogram("a b c a b") returns {"a": 2, "b": 2}
+// histogram("b b b b a") returns {"b": 4}
+// histogram("") returns {}
+
+function histogram(string test) returns map<int> {
+}

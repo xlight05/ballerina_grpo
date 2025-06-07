@@ -1,0 +1,12 @@
+You need to implement a function that takes two arrays of numbers and determines whether it's possible to perform an exchange of elements between them to make the first array contain only even numbers. There is no limit on the number of exchanged elements between the two arrays.
+
+If it is possible to exchange elements between the first and second arrays to make all elements of the first array even, return "YES". Otherwise, return "NO".
+
+For example:
+- exchange([1, 2, 3, 4], [1, 2, 3, 4]) should return "YES"
+- exchange([1, 2, 3, 4], [1, 5, 3, 4]) should return "NO"
+
+It is assumed that the input arrays will be non-empty.
+
+function exchange(int[] lst1, int[] lst2) returns string {
+}

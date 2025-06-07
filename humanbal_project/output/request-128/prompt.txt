@@ -1,0 +1,9 @@
+Given a positive integer n, return the product of the odd digits. Return 0 if all digits are even.
+
+For example:
+- digits(1) should return 1
+- digits(4) should return 0  
+- digits(235) should return 15
+
+function digits(int n) returns int {
+}

@@ -1,0 +1,11 @@
+Check if two words have the same characters.
+
+function sameChars(string s0, string s1) returns boolean {
+}
+
+// sameChars("eabcdzzzz", "dddzzzzzzzddeddabc") should return true
+// sameChars("abcd", "dddddddabc") should return true  
+// sameChars("dddddddabc", "abcd") should return true
+// sameChars("eabcd", "dddddddabc") should return false
+// sameChars("abcd", "dddddddabce") should return false
+// sameChars("eabcdzzzz", "dddzzzzzzzddddabc") should return false

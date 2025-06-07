@@ -1,0 +1,10 @@
+Write a function that takes a string and returns the string with all vowels removed.
+
+function removeVowels(string text) returns string {
+}
+
+// removeVowels("") // ""
+// removeVowels("abcdef") // "bcdf"
+// removeVowels("aaaaa") // ""
+// removeVowels("aaBAA") // "B"
+// removeVowels("zbcd") // "zbcd"

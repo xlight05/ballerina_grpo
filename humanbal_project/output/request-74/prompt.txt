@@ -1,0 +1,13 @@
+Write a function that takes an integer a and returns true if this integer is a cube of some integer number.
+Note: you may assume the input is always valid.
+
+Examples:
+// isCube(1) returns true
+// isCube(2) returns false
+// isCube(-1) returns true
+// isCube(64) returns true
+// isCube(0) returns true
+// isCube(180) returns false
+
+function isCube(int a) returns boolean {
+}

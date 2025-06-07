@@ -1,0 +1,9 @@
+Create a function that returns a tuple (a, b), where 'a' is the largest of negative integers, and 'b' is the smallest of positive integers in an array. If there is no negative or positive integers, return them as nil.
+
+Examples:
+// largestSmallestIntegers([2, 4, 1, 3, 5, 7]) returns [(), 1]
+// largestSmallestIntegers([]) returns [(), ()]
+// largestSmallestIntegers([0]) returns [(), ()]
+
+function largestSmallestIntegers(int[] lst) returns [int?, int?] {
+}

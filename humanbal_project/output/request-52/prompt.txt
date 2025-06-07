@@ -1,0 +1,8 @@
+Return the n-th Fibonacci number.
+
+// fib(10) should return 55
+// fib(1) should return 1  
+// fib(8) should return 21
+
+function fib(int n) returns int {
+}

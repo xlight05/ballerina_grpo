@@ -1,0 +1,11 @@
+Write a function that accepts two arrays of strings and returns the array that has the total number of characters in all strings of the array less than the other array. If the two arrays have the same number of characters, return the first array.
+
+Examples:
+// totalMatch([], []) returns []
+// totalMatch(["hi", "admin"], ["hI", "Hi"]) returns ["hI", "Hi"]
+// totalMatch(["hi", "admin"], ["hi", "hi", "admin", "project"]) returns ["hi", "admin"]
+// totalMatch(["hi", "admin"], ["hI", "hi", "hi"]) returns ["hI", "hi", "hi"]
+// totalMatch(["4"], ["1", "2", "3", "4", "5"]) returns ["4"]
+
+function totalMatch(string[] lst1, string[] lst2) returns string[] {
+}

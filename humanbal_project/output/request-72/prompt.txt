@@ -1,0 +1,8 @@
+Write a function that returns true if the given number is the multiplication of 3 prime numbers and false otherwise. Knowing that the input number is less than 100.
+
+For example:
+// isMultiplyPrime(30) should return true
+// 30 = 2 * 3 * 5
+
+function isMultiplyPrime(int a) returns boolean {
+}

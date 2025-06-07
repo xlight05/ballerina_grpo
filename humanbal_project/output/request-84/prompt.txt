@@ -1,0 +1,8 @@
+You are given a 2 dimensional data structure as nested arrays, similar to a matrix. However, unlike matrices, each row may contain a different number of columns. Given a list and an integer x, find all occurrences of integer x in the array, and return an array of coordinate pairs [[x1, y1], [x2, y2] ...] where each pair represents (row, column) positions, starting with 0. Sort coordinates initially by rows in ascending order, and within each row, sort coordinates by columns in descending order.
+
+function getRow(int[][] lst, int x) returns int[][] {
+}
+
+// getRow([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], 1) should return [[0, 0], [1, 4], [1, 0], [2, 5], [2, 0]]
+// getRow([], 1) should return []
+// getRow([[], [1], [1, 2, 3]], 3) should return [[2, 2]]

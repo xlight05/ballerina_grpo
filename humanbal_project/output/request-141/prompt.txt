@@ -1,0 +1,7 @@
+Write a function that sorts an array of integers in ascending order according to the sum of their digits. If there are several items with the same sum of digits, order them based on their index in the original array.
+
+function orderByPoints(int[] nums) returns int[] {
+}
+
+// orderByPoints([1, 11, -1, -11, -12]) returns [-1, -11, 1, -12, 11]
+// orderByPoints([]) returns []

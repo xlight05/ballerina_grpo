@@ -1,0 +1,9 @@
+You are given an array of integers and you need to return the sum of magnitudes of integers multiplied by product of all signs of each number in the array, represented by 1, -1 or 0. Return nil for empty array.
+
+Example:
+// prodSigns([1, 2, 2, -4]) returns -9
+// prodSigns([0, 1]) returns 0  
+// prodSigns([]) returns nil
+
+function prodSigns(int[] arr) returns int? {
+}

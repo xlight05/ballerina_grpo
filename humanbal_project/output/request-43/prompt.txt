@@ -1,0 +1,5 @@
+Given length of a side and height, return area for a triangle.
+// triangleArea(5, 3) returns 7.5
+
+function triangleArea(int a, int h) returns float {
+}

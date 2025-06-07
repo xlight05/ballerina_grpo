@@ -1,0 +1,9 @@
+Return an array of prime factors of a given integer in order from smallest to largest. Each factor should appear in the array the number of times it appears in the factorization. The input number should equal the product of all factors.
+
+For example:
+- factorize(8) should return [2, 2, 2] because 8 = 2 × 2 × 2
+- factorize(25) should return [5, 5] because 25 = 5 × 5  
+- factorize(70) should return [2, 5, 7] because 70 = 2 × 5 × 7
+
+function factorize(int n) returns int[] {
+}

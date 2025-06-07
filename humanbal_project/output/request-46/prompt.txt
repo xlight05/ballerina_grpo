@@ -1,0 +1,9 @@
+Write a function that checks if a given string is a palindrome. A palindrome is a string that reads the same forwards and backwards.
+
+function isPalindrome(string text) returns boolean {
+}
+
+// isPalindrome("") // true
+// isPalindrome("aba") // true  
+// isPalindrome("aaaaa") // true
+// isPalindrome("zbcd") // false

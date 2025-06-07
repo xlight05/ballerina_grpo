@@ -1,0 +1,8 @@
+Given the lengths of the three sides of a triangle, return true if the three sides form a right-angled triangle, false otherwise. A right-angled triangle is a triangle in which one angle is right angle or 90 degree.
+
+Examples:
+// rightAngleTriangle(3, 4, 5) returns true
+// rightAngleTriangle(1, 2, 3) returns false
+
+function rightAngleTriangle(float a, float b, float c) returns boolean {
+}

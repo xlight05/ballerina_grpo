@@ -1,0 +1,7 @@
+Return an array of all prefixes from shortest to longest of the input string.
+
+function allPrefixes(string str) returns string[] {
+}
+
+// allPrefixes("abc")
+// ["a", "ab", "abc"]

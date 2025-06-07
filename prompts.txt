@@ -1,0 +1,11 @@
+write a hello world
+
+Write an app to find m number of multiples of n with sample data
+
+Write a function to find the maximum sum of elements of list in a list of lists.
+
+Write an app with sample data to find the difference between largest and smallest value in a given array
+
+
+
+

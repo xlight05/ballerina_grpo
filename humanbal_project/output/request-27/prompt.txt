@@ -1,0 +1,7 @@
+For a given string, flip lowercase characters to uppercase and uppercase to lowercase.
+
+// flipCase("Hello")
+// "hELLO"
+
+function flipCase(string input) returns string {
+}

@@ -1,0 +1,10 @@
+Write a function that takes three integers: n, x, and y. The function should return the value of x if n is a prime number, and return the value of y otherwise.
+
+A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.
+
+Examples:
+// xOrY(7, 34, 12) -> 34 (since 7 is prime)
+// xOrY(15, 8, 5) -> 5 (since 15 is not prime)
+
+function xOrY(int n, int x, int y) returns int {
+}

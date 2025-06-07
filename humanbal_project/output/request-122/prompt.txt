@@ -1,0 +1,9 @@
+Given a string of words, return an array of words split on whitespace. If no whitespaces exist in the text, you should split on commas ','. If no commas exist, you should return the number of lower-case letters with odd order in the alphabet, where ord('a') = 0, ord('b') = 1, ... ord('z') = 25.
+
+Examples:
+// splitWords("Hello world!") returns ["Hello", "world!"]
+// splitWords("Hello,world!") returns ["Hello", "world!"] 
+// splitWords("abcdef") returns 3
+
+function splitWords(string txt) returns string[]|int {
+}

@@ -1,0 +1,10 @@
+Given a positive integer, obtain its roman numeral equivalent as a string, and return it in lowercase.
+Restrictions: 1 <= num <= 1000
+
+Examples:
+// intToMiniRoman(19) returns "xix"
+// intToMiniRoman(152) returns "clii" 
+// intToMiniRoman(426) returns "cdxxvi"
+
+function intToMiniRoman(int num) returns string {
+}

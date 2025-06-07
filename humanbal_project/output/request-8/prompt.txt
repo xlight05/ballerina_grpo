@@ -1,0 +1,8 @@
+For a given array of integers, return an array consisting of a sum and a product of all the integers in an array.
+Empty sum should be equal to 0 and empty product should be equal to 1.
+
+function sumProduct(int[] numbers) returns [int, int] {
+}
+
+// sumProduct([]) should return [0, 1]
+// sumProduct([1, 2, 3, 4]) should return [10, 24]

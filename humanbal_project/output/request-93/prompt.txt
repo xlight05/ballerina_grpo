@@ -1,0 +1,12 @@
+Implement a function that takes a non-negative integer and returns an array of all prime numbers less than n.
+
+For example:
+// countUpTo(5) should return [2, 3]
+// countUpTo(11) should return [2, 3, 5, 7]
+// countUpTo(0) should return []
+// countUpTo(20) should return [2, 3, 5, 7, 11, 13, 17, 19]
+// countUpTo(1) should return []
+// countUpTo(18) should return [2, 3, 5, 7, 11, 13, 17]
+
+function countUpTo(int n) returns int[] {
+}

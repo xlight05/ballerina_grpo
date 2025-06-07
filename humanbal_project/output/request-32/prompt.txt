@@ -1,0 +1,10 @@
+Write a function that takes an array of numbers and returns a new array where:
+- Elements at indices that are NOT divisible by three remain in their original positions
+- Elements at indices that ARE divisible by three are sorted among themselves and placed back at those same indices
+
+For example:
+- sortThird([1, 2, 3]) should return [1, 2, 3]
+- sortThird([5, 6, 3, 4, 8, 9, 2]) should return [2, 6, 3, 4, 8, 9, 5]
+
+function sortThird(int[] l) returns int[] {
+}

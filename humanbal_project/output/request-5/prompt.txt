@@ -1,0 +1,8 @@
+Insert a number 'delimiter' between every two consecutive elements of input array `numbers`.
+
+// intersperseNumbers([], 4) -> []
+// intersperseNumbers([1, 2, 3], 4) -> [1, 4, 2, 4, 3]
+
+function intersperseNumbers(int[] numbers, int delimiter) returns int[] {
+
+}

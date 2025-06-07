@@ -1,0 +1,12 @@
+You need to write a function that takes a string describing the number of apples and oranges in a fruit basket, along with the total number of fruits in the basket, and returns the number of mango fruits.
+
+The basket contains only apples, oranges, and mango fruits. Given a string that represents the number of apples and oranges, and an integer representing the total number of fruits, calculate how many mangos are in the basket.
+
+For example:
+// fruitDistribution("5 apples and 6 oranges", 19) should return 8
+// fruitDistribution("0 apples and 1 oranges", 3) should return 2  
+// fruitDistribution("2 apples and 3 oranges", 100) should return 95
+// fruitDistribution("100 apples and 1 oranges", 120) should return 19
+
+function fruitDistribution(string s, int n) returns int {
+}

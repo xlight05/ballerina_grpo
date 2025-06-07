@@ -1,0 +1,11 @@
+Given a string s and a natural number n, implement a function that returns an array of all words from string s that contain exactly n consonants, in the order these words appear in the string s. If the string s is empty then the function should return an empty array. You may assume the input string contains only letters and spaces.
+
+Examples:
+selectWords("Mary had a little lamb", 4) should return ["little"]
+selectWords("Mary had a little lamb", 3) should return ["Mary", "lamb"]  
+selectWords("simple white space", 2) should return []
+selectWords("Hello world", 4) should return ["world"]
+selectWords("Uncle sam", 3) should return ["Uncle"]
+
+function selectWords(string s, int n) returns string[] {
+}

@@ -1,0 +1,13 @@
+Write a function that returns true if a number x is a simple power of n and false in other cases.
+x is a simple power of n if n**int=x
+
+For example:
+// isSimplePower(1, 4) should return true
+// isSimplePower(2, 2) should return true  
+// isSimplePower(8, 2) should return true
+// isSimplePower(3, 2) should return false
+// isSimplePower(3, 1) should return false
+// isSimplePower(5, 3) should return false
+
+function isSimplePower(int x, int n) returns boolean {
+}

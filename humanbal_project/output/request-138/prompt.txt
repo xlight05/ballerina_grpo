@@ -1,0 +1,8 @@
+Write a function that takes an array of integers and applies transformations based on the index position. For entries where the index is a multiple of 3, square the integer. For entries where the index is a multiple of 4 but not a multiple of 3, cube the integer. Leave all other entries unchanged. Return the sum of all entries after transformation.
+
+function sumSquares(int[] lst) returns int {
+}
+
+// sumSquares([1, 2, 3]) returns 6
+// sumSquares([]) returns 0  
+// sumSquares([-1, -5, 2, -1, -5]) returns -126

@@ -1,0 +1,16 @@
+Given a positive integer n, return an array that has the number of even and odd integer palindromes that fall within the range(1, n), inclusive.
+
+Example 1:
+evenOddPalindrome(3) should return [1, 2]
+Explanation: Integer palindromes are 1, 2, 3. One of them is even, and two of them are odd.
+
+Example 2:
+evenOddPalindrome(12) should return [4, 6]
+Explanation: Integer palindromes are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. Four of them are even, and 6 of them are odd.
+
+Note:
+1. 1 <= n <= 10^3
+2. returned array has the number of even and odd integer palindromes respectively.
+
+function evenOddPalindrome(int n) returns int[] {
+}

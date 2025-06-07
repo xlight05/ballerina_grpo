@@ -1,0 +1,8 @@
+Find how many times a given substring can be found in the original string. Count overlapping cases.
+
+// howManyTimes("", "a") returns 0
+// howManyTimes("aaa", "a") returns 3  
+// howManyTimes("aaaa", "aa") returns 3
+
+function howManyTimes(string str, string substring) returns int {
+}

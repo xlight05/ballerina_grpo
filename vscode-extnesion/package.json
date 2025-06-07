@@ -1,0 +1,103 @@
+{
+  "name": "codeboost-ballerina",
+  "displayName": "CodeBoost Ballerina Assistant",
+  "description": "AI-powered Ballerina code generation assistant",
+  "version": "0.0.1",
+  "publisher": "codeboost",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:codeboost.openChat"
+  ],
+  "main": "./out/extension/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeboost.openChat",
+        "title": "Open CodeBoost Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "codeboost.toggleChat",
+        "title": "Toggle CodeBoost Chat",
+        "icon": "$(comment-discussion)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeBoostSidebar",
+          "title": "CodeBoost Assistant",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "views": {
+      "codeBoostSidebar": [
+        {
+          "id": "codeBoostChat",
+          "name": "Chat",
+          "when": "true",
+          "type": "webview",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codeboost.toggleChat",
+          "when": "view == codeBoostChat",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build:all",
+    "build:all": "npm run build:webview && npm run build:extension",
+    "build:extension": "tsc -p ./tsconfig.json",
+    "build:webview": "cd src/webview-app && npm install && npm run build",
+    "watch:extension": "tsc -watch -p ./tsconfig.json",
+    "watch:webview": "cd src/webview-app && npm run dev",
+    "clean": "rimraf out",
+    "pretest": "npm run build:all && npm run lint",
+    "lint": "eslint src --ext ts,tsx",
+    "lint:webview": "cd src/webview-app && npm run type-check",
+    "test": "node ./out/test/runTest.js",
+    "test:e2e": "npm run build:all && node ./out/test/e2e/runE2ETests.js",
+    "dev": "concurrently \"npm run watch:extension\" \"npm run watch:webview\""
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.23",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.1",
+    "@types/nock": "^11.1.0",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "@vscode/test-electron": "^2.3.0",
+    "concurrently": "^8.2.0",
+    "eslint": "^8.28.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.1.0",
+    "nock": "^13.4.0",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  }
+}

@@ -1,0 +1,8 @@
+Given a positive floating point number, it can be decomposed into an integer part (largest integer smaller than given number) and decimals (leftover part always smaller than 1). Return the decimal part of the number.
+
+function truncateNumber(float number) returns float {
+}
+
+// truncateNumber(3.5) should return 0.5
+// truncateNumber(1.25) should return 0.25
+// truncateNumber(123.0) should return 0.0

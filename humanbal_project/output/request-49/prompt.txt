@@ -1,0 +1,7 @@
+Return true if all numbers in the array are below the threshold value.
+
+function belowThreshold(int[] numbers, int threshold) returns boolean {
+}
+
+// belowThreshold([1, 2, 4, 10], 100) should return true
+// belowThreshold([1, 20, 4, 10], 5) should return false

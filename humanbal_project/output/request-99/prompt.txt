@@ -1,0 +1,8 @@
+Write a function that takes two positive integers x and y and returns the biggest even integer number that is in the range [x, y] inclusive. If there's no such number, then the function should return -1.
+
+For example:
+// chooseNum(12, 15) should return 14
+// chooseNum(13, 12) should return -1
+
+function chooseNum(int x, int y) returns int {
+}

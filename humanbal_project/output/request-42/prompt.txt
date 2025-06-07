@@ -1,0 +1,9 @@
+Change numerical base of input number x to base. Return string representation after the conversion. Base numbers are less than 10.
+
+// changeBase(8, 3) returns "22"
+// changeBase(8, 2) returns "1000" 
+// changeBase(7, 2) returns "111"
+
+function changeBase(int x, int base) returns string {
+
+}

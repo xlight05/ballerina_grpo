@@ -1,0 +1,57 @@
+.message {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  word-wrap: break-word;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.user-message {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  margin-left: 20px;
+  align-self: flex-end;
+}
+
+.assistant-message {
+  background-color: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border);
+  margin-right: 20px;
+}
+
+.error-message {
+  color: var(--vscode-errorForeground);
+  background-color: var(--vscode-inputValidation-errorBackground);
+  border: 1px solid var(--vscode-inputValidation-errorBorder);
+  margin-right: 20px;
+}
+
+.message-content {
+  flex: 1;
+}
+
+.message-text {
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.streaming {
+  position: relative;
+}
+
+.streaming-cursor {
+  color: var(--vscode-foreground);
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}

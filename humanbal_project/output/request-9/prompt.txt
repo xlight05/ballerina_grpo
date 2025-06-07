@@ -1,0 +1,6 @@
+From a given array of integers, generate an array of rolling maximum element found until given moment in the sequence.
+
+function rollingMax(int[] numbers) returns int[] {
+}
+
+// rollingMax([1, 2, 3, 2, 3, 4, 2]) returns [1, 2, 3, 3, 3, 4, 4]

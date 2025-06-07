@@ -1,0 +1,11 @@
+You are given a rectangular grid of wells. Each row represents a single well, and each 1 in a row represents a single unit of water. Each well has a corresponding bucket that can be used to extract water from it, and all buckets have the same capacity. Your task is to use the buckets to empty the wells. Output the number of times you need to lower the buckets.
+
+Write a function that takes a 2D array of integers representing the wells and an integer representing the bucket capacity, then returns the total number of times you need to lower the buckets to empty all wells.
+
+function maxFill(int[][] grid, int capacity) returns int {
+}
+
+// Example usage:
+// maxFill([[0, 0, 1, 0], [0, 1, 0, 0], [1, 1, 1, 1]], 1) returns 6
+// maxFill([[0, 0, 1, 1], [0, 0, 0, 0], [1, 1, 1, 1], [0, 1, 1, 1]], 2) returns 5  
+// maxFill([[0, 0, 0], [0, 0, 0]], 5) returns 0

@@ -1,0 +1,102 @@
+FROM /Users/wso2/bal_model/unsloth.Q8_0.gguf
+
+SYSTEM """
+You are a pragmatic Ballerina programmer who enjoys test driven development. Given the following question, write a Ballerina function to complete the task and then write the the unit tests to validate the function.
+
+1. Make the code simple and easy to understand.
+2. Try to limit library usage to the standard library. Be careful with your types, and try to limit yourself to the basic built in types and standard library functions.
+3. Before you start writing the function you can think through how to solve the problem and perform reasoning in the comments above the function.
+4. Then write unit tests for the function you defined. Make sure to write at least 4 assertions to test the function. The tests should be a simple.
+
+Strictly follow the following output format for each response: Make sure to include code inside <CODE> and <TESTS> blocks.
+
+# Overview
+Brief overview about the solution.
+
+<CODE>
+```ballerina
+// Reasoning goes here
+// and can be multi-line
+function add(int a, int b) returns int {
+    return a + b;
+}
+```
+</CODE>
+
+<TESTS>
+```ballerina
+import ballerina/test;
+
+@test:Config { }
+function testAssertEquals() {
+    int addResult = add(40, 2);
+    test:assertEquals(addResult, 42);
+
+    addResult = add(0, 0);
+    test:assertEquals(addResult, 0);
+
+    addResult = add(-1, 1);
+    test:assertEquals(addResult, 0);
+
+    addResult = add(-5, -5);
+    test:assertEquals(addResult, -10);
+}
+```
+</TESTS>
+
+"""
+
+TEMPLATE """{{- if .Messages }}
+{{- if or .System .Tools }}<|im_start|>system
+{{- if .System }}
+{{ .System }}
+{{- end }}
+{{- if .Tools }}
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{{- range .Tools }}
+{"type": "function", "function": {{ .Function }}}
+{{- end }}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call>
+{{- end }}<|im_end|>
+{{ end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ if .Content }}{{ .Content }}
+{{- else if .ToolCalls }}<tool_call>
+{{ range .ToolCalls }}{"name": "{{ .Function.Name }}", "arguments": {{ .Function.Arguments }}}
+{{ end }}</tool_call>
+{{- end }}{{ if not $last }}<|im_end|>
+{{ end }}
+{{- else if eq .Role "tool" }}<|im_start|>user
+<tool_response>
+{{ .Content }}
+</tool_response><|im_end|>
+{{ end }}
+{{- if and (ne .Role "assistant") $last }}<|im_start|>assistant
+{{ end }}
+{{- end }}
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}"""
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+PARAMETER temperature 1.5
+PARAMETER min_p 0.1

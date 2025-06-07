@@ -1,0 +1,10 @@
+Write a function that calculates the sum of all numbers from 1 to n (inclusive).
+
+// sumToN(30) // 465
+// sumToN(100) // 5050  
+// sumToN(5) // 15
+// sumToN(10) // 55
+// sumToN(1) // 1
+
+function sumToN(int n) returns int {
+}

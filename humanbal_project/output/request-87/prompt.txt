@@ -1,0 +1,9 @@
+You are given an array of integers. Write a function nextSmallest() that returns the 2nd smallest element of the array. Return () if there is no such element.
+
+// nextSmallest([1, 2, 3, 4, 5]) should return 2
+// nextSmallest([5, 1, 4, 3, 2]) should return 2  
+// nextSmallest([]) should return ()
+// nextSmallest([1, 1]) should return ()
+
+function nextSmallest(int[] lst) returns int? {
+}
