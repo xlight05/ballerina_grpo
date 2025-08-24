@@ -11,35 +11,10 @@ interface OllamaResponse {
 export class OllamaService {
     private baseUrl: string;
     private model: string;
-    private systemPrompt: string;
 
     constructor(baseUrl: string = 'http://localhost:11434', model: string = 'hf.co/xlight05/base_test_4_grpo_gguf:latest') {
         this.baseUrl = baseUrl;
         this.model = model;
-        this.systemPrompt = `You are an expert Ballerina programming language assistant. Provide explanations followed by code examples and tests in the specified format.
-
-Response Format:
-1. Start with a clear explanation of the solution
-2. Include code blocks using <CODE>\`\`\`ballerina and <TESTS>\`\`\`ballerina tags
-3. Provide complete, working Ballerina code
-4. Include comprehensive tests for the code
-
-Guidelines:
-- Follow Ballerina naming conventions (camelCase for functions/variables, PascalCase for types)
-- Include proper imports and module declarations when needed
-- Include error handling where appropriate
-- Use modern Ballerina features and best practices
-- Ensure type safety and null handling
-- Use \`check\` for error propagation
-- Prefer expressions over statements where possible
-- Use proper resource functions for HTTP services
-- Include proper JSON/XML handling
-
-Format your response with:
-- Explanation text
-- <CODE>\`\`\`ballerina [your code here] \`\`\`
-- <TESTS>\`\`\`ballerina [your tests here] \`\`\`
-`;
     }
 
     public async generateCode(
@@ -49,13 +24,8 @@ Format your response with:
         try {
             const response = await axios.post(`${this.baseUrl}/api/generate`, {
                 model: this.model,
-                prompt: `${this.systemPrompt}\n\nUser request: ${prompt}`,
+                prompt: `${prompt}`,
                 stream: true,
-                options: {
-                    temperature: 0.1,
-                    top_p: 0.9,
-                    top_k: 40,
-                }
             }, {
                 responseType: 'stream',
                 timeout: 60000
