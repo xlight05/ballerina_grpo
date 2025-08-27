@@ -18,86 +18,95 @@ interface MessageProps {
 
 export const Message: React.FC<MessageProps> = ({ message, isStreaming }) => {
   const renderContent = (content: string) => {
-    // Enhanced regex to handle XML tags with code blocks
-    // Matches <CODE>```ballerina or <TESTS>```ballerina patterns, hiding the XML tags
-    const xmlCodeBlockRegex = /<(CODE|TESTS)>```(ballerina|bal)?\n?([\s\S]*?)```/g;
-    // Fallback regex for standard code blocks without XML tags
-    const standardCodeBlockRegex = /```(ballerina|bal)?\n?([\s\S]*?)```/g;
-    
-    const parts = [];
-    let lastIndex = 0;
-    let match;
+    // Pre-process content to extract code blocks and remove all XML tags
+    const processedContent = preprocessContent(content, isStreaming || false);
+    return parseContentIntoElements(processedContent, isStreaming || false);
+  };
 
-    // First, try to match XML-wrapped code blocks
-    const contentWithXmlBlocks = content.replace(xmlCodeBlockRegex, (fullMatch, blockType, language, code) => {
-      return `__XML_CODE_BLOCK_${blockType}_${Date.now()}_${Math.random()}__${code.trim()}__END_XML_CODE_BLOCK__`;
-    });
-
-    // Process XML code blocks
-    const xmlCodeBlocks: Array<{ type: string, code: string, placeholder: string }> = [];
-    content.replace(xmlCodeBlockRegex, (fullMatch, blockType, language, code) => {
-      const placeholder = `__XML_CODE_BLOCK_${blockType}_${Date.now()}_${Math.random()}__${code.trim()}__END_XML_CODE_BLOCK__`;
-      xmlCodeBlocks.push({
-        type: blockType,
-        code: code.trim(),
-        placeholder: placeholder
-      });
-      return placeholder;
-    });
-
-    // Now process the content, replacing both XML blocks and standard code blocks
+  // Pre-process content to extract code blocks and remove all XML tags
+  const preprocessContent = (content: string, streaming: boolean): string => {
     let processedContent = content;
     
-    // Handle XML code blocks first
-    while ((match = xmlCodeBlockRegex.exec(content)) !== null) {
-      // Add text before the code block
-      if (match.index > lastIndex) {
-        const textContent = content.slice(lastIndex, match.index);
-        if (textContent.trim()) {
-          parts.push(
-            <span key={`text-${lastIndex}`} className="message-text">
-              {textContent}
-            </span>
-          );
-        }
-      }
-
-      // Add the code block with type information
-      const [fullMatch, blockType, language, code] = match;
-      parts.push(
-        <CodeBlock 
-          key={`xml-code-${match.index}`}
-          code={code.trim()}
-          language={language || 'ballerina'}
-          blockType={blockType.toLowerCase() as 'code' | 'tests'}
-        />
-      );
-
-      lastIndex = match.index + fullMatch.length;
-    }
-
-    // Reset regex for second pass on remaining content
-    xmlCodeBlockRegex.lastIndex = 0;
+    // Step 1: Extract code blocks from XML-wrapped patterns and convert to standard format
+    // Handle patterns like <CODE>```ballerina...code...```</CODE> or <TESTS>```...```</TESTS>
+    const xmlCodeBlockPattern = /<(CODE|TESTS)>```(ballerina|bal)?\n?([\s\S]*?)```\s*<\/\1>/gi;
     
-    // If we found XML code blocks, process remaining content
-    if (parts.length > 0) {
-      // Add remaining text after the last XML code block
-      if (lastIndex < content.length) {
-        const textContent = content.slice(lastIndex);
-        if (textContent.trim()) {
-          parts.push(
-            <span key={`text-${lastIndex}-final`} className="message-text">
-              {textContent}
-            </span>
-          );
+    processedContent = processedContent.replace(xmlCodeBlockPattern, (match, blockType, language, code) => {
+      // Convert XML-wrapped code blocks to standard markdown format
+      const lang = language || 'ballerina';
+      return `\`\`\`${lang}\n${code.trim()}\n\`\`\``;
+    });
+    
+    // Step 2: Remove XML tags but be more precise to avoid removing valid code content
+    // This removes standalone tags like <CODE>, </CODE>, <TESTS>, </TESTS>, etc.
+    const xmlTagPatterns = [
+      // Complete XML tags (more precise matching)
+      /(?:^|\s)<\/?CODE(?:\s[^>]*)?>(?=\s|$)/gi,      // <CODE> or </CODE> with word boundaries
+      /(?:^|\s)<\/?TESTS(?:\s[^>]*)?>(?=\s|$)/gi,     // <TESTS> or </TESTS> with word boundaries
+      
+      // Standalone partial XML tags (only when clearly XML-like)
+      /(?:^|\s)<\/?COD>(?=\s|$)/gi,                   // <COD> or </COD> (complete partial tags)
+      /(?:^|\s)<\/?CO>(?=\s|$)/gi,                    // <CO> or </CO>
+      /(?:^|\s)<\/?TEST>(?=\s|$)/gi,                  // <TEST> or </TEST>
+      /(?:^|\s)<\/?TES>(?=\s|$)/gi,                   // <TES> or </TES>
+      /(?:^|\s)<\/?TE>(?=\s|$)/gi,                    // <TE> or </TE>
+      
+      // Very specific patterns for single character tags that are clearly XML
+      /(?:^|\s)<C>(?=\s|$)/gi,                        // <C> (but not <C in code like <C++)
+      /(?:^|\s)<\/C>(?=\s|$)/gi,                      // </C>
+      /(?:^|\s)<T>(?=\s|$)/gi,                        // <T> (but not <T in code like <T>)
+      /(?:^|\s)<\/T>(?=\s|$)/gi                       // </T>
+    ];
+    
+    for (const pattern of xmlTagPatterns) {
+      processedContent = processedContent.replace(pattern, '');
+    }
+    
+    // Step 3: During streaming, only remove incomplete XML tags (preserve code blocks)
+    if (streaming) {
+      // Only remove incomplete XML tags at the end, but preserve code content
+      const incompleteXmlPatterns = [
+        /<(CODE|TESTS|COD|CO|C|TEST|TES|TE|T)(?:\s[^>]*)?$/,  // Incomplete XML tags like <CODE, <COD, <C
+        /<\/(?:CODE|TESTS|COD|CO|C|TEST|TES|TE|T)$/,          // Incomplete closing tags like </CODE, </COD
+        /<\/?$/,                                               // Just < or </
+        /<$/                                                   // Just <
+      ];
+      
+      for (const pattern of incompleteXmlPatterns) {
+        processedContent = processedContent.replace(pattern, '');
+      }
+      
+      // Special handling: if we have a trailing ``` that's likely from an incomplete code block, 
+      // only remove it if it's not preceded by actual code content
+      const trailingCodeBlockPattern = /\n```\s*$/;
+      if (trailingCodeBlockPattern.test(processedContent)) {
+        // Only remove trailing ``` if there's no code content before it
+        const beforeTripleBacktick = processedContent.replace(/\n```\s*$/, '');
+        const hasCodeContent = /```[a-zA-Z]*\n[\s\S]*/.test(beforeTripleBacktick);
+        if (!hasCodeContent) {
+          processedContent = processedContent.replace(trailingCodeBlockPattern, '');
         }
       }
-      return parts;
     }
+    
+    // Step 4: Clean up extra whitespace
+    processedContent = processedContent.replace(/\n\n\n+/g, '\n\n').trim();
+    
+    return processedContent;
+  };
 
-    // Fallback: handle standard code blocks (without XML tags)
-    lastIndex = 0;
-    while ((match = standardCodeBlockRegex.exec(content)) !== null) {
+  // Parse content into React elements with code blocks
+  const parseContentIntoElements = (content: string, streaming: boolean) => {
+    const parts = [];
+    let lastIndex = 0;
+    
+    // Handle both complete and incomplete code blocks during streaming
+    const codeBlockRegex = streaming 
+      ? /```(ballerina|bal)?\n?([\s\S]*?)(?:```|$)/g  // During streaming: match incomplete blocks too
+      : /```(ballerina|bal)?\n?([\s\S]*?)```/g;       // Final: only complete blocks
+    
+    let match;
+    while ((match = codeBlockRegex.exec(content)) !== null) {
       // Add text before the code block
       if (match.index > lastIndex) {
         const textContent = content.slice(lastIndex, match.index);
@@ -111,24 +120,33 @@ export const Message: React.FC<MessageProps> = ({ message, isStreaming }) => {
       }
 
       // Add the code block
-      const [, language, code] = match;
-      parts.push(
-        <CodeBlock 
-          key={`code-${match.index}`}
-          code={code.trim()}
-          language={language || 'ballerina'}
-        />
-      );
+      const [fullMatch, language, code] = match;
+      const isComplete = fullMatch.endsWith('```');
+      
+      // Only show code blocks that have actual content (not just whitespace)
+      if (code && code.trim()) {
+        parts.push(
+          <CodeBlock 
+            key={`code-${match.index}`}
+            code={code.trim()}
+            language={language || 'ballerina'}
+          />
+        );
+      } else if (streaming && !isComplete) {
+        // During streaming, if we have an incomplete code block with just the opening,
+        // don't show it yet (wait for actual code content)
+        continue;
+      }
 
       lastIndex = match.index + match[0].length;
     }
 
-    // Add remaining text after the last standard code block
+    // Add final remaining text
     if (lastIndex < content.length) {
       const textContent = content.slice(lastIndex);
       if (textContent.trim()) {
         parts.push(
-          <span key={`text-${lastIndex}`} className="message-text">
+          <span key={`final-text-${lastIndex}`} className="message-text">
             {textContent}
           </span>
         );

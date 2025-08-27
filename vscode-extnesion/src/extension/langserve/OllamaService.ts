@@ -12,7 +12,7 @@ export class OllamaService {
     private baseUrl: string;
     private model: string;
 
-    constructor(baseUrl: string = 'http://localhost:11434', model: string = 'hf.co/xlight05/base_test_4_grpo_gguf:latest') {
+    constructor(baseUrl: string = 'http://localhost:11434', model: string = 'ballerina_grpo_gguf:latest') {
         this.baseUrl = baseUrl;
         this.model = model;
     }
